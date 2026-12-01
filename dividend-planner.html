@@ -362,7 +362,7 @@
       <h1>Dividend forecast &amp; DCA plan</h1>
     </div>
     <div class="mast-meta">
-      <div>Prices &amp; positions <strong>28 Nov 2026</strong></div>
+      <div>Prices &amp; positions <strong>1 Dec 2026</strong></div>
       <div>Pluang MCP · USD book · IDR sleeve</div>
       <div>Edits save to this browser</div>
     </div>
@@ -398,7 +398,7 @@
         <p style="margin-top:8px">One total, expressed in rupiah at the current rate. Each sleeve's own currency stays visible beside it, because the IDR total moves when the rupiah moves — even on a day when no dividend is paid.</p>
       </div>
       <div class="sec-side">
-        <p>Rate used: ECB reference, 27 Nov 2026. Change it below and every box recalculates.</p>
+        <p>Rate used: ECB reference, 30 Nov 2026 — BI JISDOR confirms 18,392. Change it below and every box recalculates.</p>
       </div>
     </div>
 
@@ -474,7 +474,7 @@
   <section aria-labelledby="fc-title">
     <div class="sec-head">
       <h2 id="fc-title">Position-by-position forecast</h2>
-      <p>Quantities and prices are live Pluang snapshots from 28 Nov 2026. Change a quantity or price and every figure on this page recalculates.</p>
+      <p>Quantities and prices are live Pluang snapshots from 1 Dec 2026. Change a quantity or price and every figure on this page recalculates.</p>
     </div>
     <div class="table-scroll">
       <table id="forecastTable">
@@ -593,7 +593,7 @@
         <p style="margin-top:8px">Eight rupiah-denominated IDX names held in a <strong>separate portfolio account outside Pluang</strong>. Priced and paid in rupiah, so the sleeve is kept out of every USD total above and below — a Rp figure is never added to a $ figure.</p>
       </div>
       <div class="sec-side">
-        <p>Pluang MCP, last session 28 Nov 2026 · <strong>not sellable here</strong>: these are not in the Pluang account.</p>
+        <p>Pluang MCP, last session 1 Dec 2026 · <strong>not sellable here</strong>: these are not in the Pluang account.</p>
       </div>
     </div>
 
@@ -606,7 +606,7 @@
       <div class="idr-cell">
         <div class="k">Market value</div>
         <div class="v" id="idxMv">***</div>
-        <div class="s">last prices, 28 Nov 2026</div>
+        <div class="s">last prices, 1 Dec 2026</div>
       </div>
       <div class="idr-cell">
         <div class="k">Income / yr at declared DPS</div>
@@ -851,7 +851,7 @@
     </div>
 
     <footer>
-      <strong>Informational only — not financial advice.</strong> No order was placed, quoted or scheduled. Positions, prices and technicals from Pluang MCP captured 28 Nov 2026; distribution yields and payment months are estimates and must be verified against the fund's latest declaration before acting. Cash rate of 3.38% p.a. is user-supplied and unverified. Past distributions do not guarantee future payments; covered-call and international funds may include return of capital. <strong>The IDX sleeve is rupiah-denominated, sits in a separate portfolio account outside Pluang, and is reported in IDR only</strong> — it is excluded from every USD total on this page. Lots held: <span data-vault="planner.footerLots">***</span> (user-supplied). Prices (<span data-vault="planner.footerPrices">***</span>) are Pluang MCP last-session data as of 28 Nov 2026. DPS carried forward follows the last declared payment for each name — <span data-vault="planner.footerDps">***</span> — except CUAN, whose last dividend was Rp3 in May 2025 with no 2026 declaration, and MBMA, which has never paid a dividend. Next-cycle amounts are assumptions, not declarations, and the 10% final withholding is assumed for a resident individual.
+      <strong>Informational only — not financial advice.</strong> No order was placed, quoted or scheduled. Positions, prices and technicals from Pluang MCP captured 1 Dec 2026; distribution yields and payment months are estimates and must be verified against the fund's latest declaration before acting. Cash rate of 3.38% p.a. is user-supplied and unverified. Past distributions do not guarantee future payments; covered-call and international funds may include return of capital. <strong>The IDX sleeve is rupiah-denominated, sits in a separate portfolio account outside Pluang, and is reported in IDR only</strong> — it is excluded from every USD total on this page. Lots held: <span data-vault="planner.footerLots">***</span> (user-supplied). Prices (<span data-vault="planner.footerPrices">***</span>) are Pluang MCP last-session data as of 1 Dec 2026. DPS carried forward follows the last declared payment for each name — <span data-vault="planner.footerDps">***</span> — except CUAN, whose last dividend was Rp3 in May 2025 with no 2026 declaration, and MBMA, which has never paid a dividend. Next-cycle amounts are assumptions, not declarations, and the 10% final withholding is assumed for a resident individual.
     </footer>
   </section>
 
@@ -876,7 +876,7 @@ MojilaVault.get("planner").then(function(P){
     SLV:  {weight:0,    verdict:"Avoid",cls:"v-avoid"}
   };
 
-  const STORE_KEY = "pluang-dividend-planner-v2";
+  const STORE_KEY = "pluang-dividend-planner-v3";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_TAGS = ["Ja","Fe","Mr","Ap","My","Jn","Jl","Au","Se","Oc","No","De"];
   const MONTH_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -896,7 +896,7 @@ MojilaVault.get("planner").then(function(P){
   const usd0 = new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
   const pct = (n,d=1)=> n.toFixed(d)+"%";
 
-  /* Start month = the next calendar month after the 28 Nov 2026 snapshot. */
+  /* Start month = the next calendar month after the 1 Dec 2026 snapshot. */
   const START_YEAR = 2026, START_MONTH = 12;
   const HORIZON = 12;
 
@@ -1349,7 +1349,7 @@ MojilaVault.get("planner").then(function(P){
   const rp  = n => "Rp" + nf(n);
   const MN  = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const TAX = 0.10;   /* final withholding, resident individual */
-  const KEY = "pluang-idx-assump-v3";
+  const KEY = "pluang-idx-assump-v4";
 
   /* Defaults: last declared cycle. Weight = share of the annual DPS paid in that month. */
   const DEFAULTS = P.idxDefaults;
