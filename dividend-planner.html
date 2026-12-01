@@ -502,7 +502,7 @@
     <div class="sec-head">
       <h2 id="ex-title">When to add: ex-dividend dates</h2>
       <div class="sec-side">
-        <p>The ex-date is the first session a share trades without its next distribution. The price usually opens lower by roughly the payout — which is why it can look like a dip. Dates below are the December 2026 cycle; amounts are estimates until declared.</p>
+        <p>The ex-date is the first session a share trades without its next distribution. The price usually opens lower by roughly the payout — which is why it can look like a dip. Dates below are the December 2026 cycle, taken from each issuer's own distribution calendar and re-checked on 1 Dec 2026; amounts are estimates until declared.</p>
         <button class="add-all" id="addAllCal" type="button">Add all 3 DCA windows to calendar</button>
       </div>
     </div>
@@ -528,6 +528,8 @@
 
     <div class="ex-note">
       <p><strong>Buy before the ex-date</strong> only if you specifically want the distribution. <strong>Buy on or after it</strong> if you are accumulating: the payout is already out of the price, so you avoid receiving — and being taxed at source on — a distribution you effectively paid for. For JPIN the December payout is unusually large, so this timing choice matters more than for the others. No ex-date dip is free money; it is the distribution leaving the price.</p>
+      <p><strong>Each of these funds also lists a conditional year-end ex-date</strong> that is not regular income and is not in the table: JEPQ 15 Dec (capital gains) and 31 Dec (excise, pays 5 Jan 2027), SPY 31 Dec (excise, pays 29 Jan 2027), VOO 30 Dec (capital gains, pays 4 Jan 2027). All are marked "if any" by the issuers, so they are left out of the forecast — a year-end top-up would land in January, not December.</p>
+      <p><strong>SPY pays a month and a half later than it goes ex.</strong> Its 18 Dec ex-date settles into cash on 29 Jan 2027 — the 2026 negotiation, the 2027 payment. VOO and JPIN pay within days (23 and 24 Dec), JEPQ on 3 Dec. If you need the cash inside 2026, only JEPQ, VOO and JPIN deliver it.</p>
     </div>
   </section>
 
@@ -885,8 +887,8 @@ MojilaVault.get("planner").then(function(P){
   const EX = {
     JEPQ:{next:"2026-12-01", pay:"2026-12-03", pattern:"1st business day · monthly",       confirmed:true,  window:"1–3 Dec", dca:true},
     SPY: {next:"2026-12-18", pay:"2027-01-29", pattern:"3rd Friday · Mar/Jun/Sep/Dec",      confirmed:true,  window:"hold — not adding", dca:false},
-    VOO: {next:"2026-12-21", pay:"2026-12-23", pattern:"Late Mar/Jun/Sep/Dec",              confirmed:false, window:"21–23 Dec", dca:true},
-    JPIN:{next:"2026-12-22", pay:"2026-12-24", pattern:"3rd–4th Tuesday · quarterly",       confirmed:false, window:"22–24 Dec", dca:true}
+    VOO: {next:"2026-12-21", pay:"2026-12-23", pattern:"Last week · Mar/Jun/Sep/Dec · pays +2 bd", confirmed:true,  window:"21–23 Dec", dca:true},
+    JPIN:{next:"2026-12-22", pay:"2026-12-24", pattern:"4th Tuesday · quarterly",           confirmed:true,  window:"22–24 Dec", dca:true}
   };
   const DCA_SYMS = ["JEPQ","VOO","JPIN"];
 
@@ -1170,7 +1172,7 @@ MojilaVault.get("planner").then(function(P){
       return '<tr>' +
         '<td><span class="sym">'+r.h.sym+'</span><span class="sub-name">'+r.h.role+'</span></td>' +
         '<td><span class="num">'+fmtDate(r.cfg.next)+'</span>' +
-          '<span class="ex-tag '+(r.cfg.confirmed?'ex-conf':'')+'">'+(r.cfg.confirmed?'date confirmed':'issuer date · amount est.')+'</span></td>' +
+          '<span class="ex-tag '+(r.cfg.confirmed?'ex-conf':'')+'">'+(r.cfg.confirmed?'issuer-confirmed date':'rule-derived · not yet announced')+'</span></td>' +
         '<td class="num">'+usd.format(r.drop)+'</td>' +
         '<td><span class="num">'+fmtDate(r.cfg.pay, parseLocal(r.cfg.pay).getFullYear() !== START_YEAR)+'</span></td>' +
         '<td style="text-align:left;font-size:12px;color:var(--muted);padding-left:10px">'+r.cfg.pattern+'</td>' +
